@@ -1,0 +1,71 @@
+---
+// src/components/Hero.astro
+import { t, type Lang } from '../i18n/t';
+
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+---
+<header class="hero">
+  <div class="grid-bg"></div>
+  <div class="wrap">
+    <span class="hero-tag reveal">// {t('hero.tag', lang)}</span>
+    <h1 class="reveal">{t('hero.title', lang)}</h1>
+    <p class="reveal">{t('hero.subtitle', lang)}</p>
+    <div class="actions reveal">
+      <a href="#contact" class="btn-primary">{t('hero.ctaPrimary', lang)}</a>
+      <a href="#cases" class="btn-ghost">{t('hero.ctaSecondary', lang)} →</a>
+    </div>
+  </div>
+</header>
+
+<style>
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    padding-top: 68px;
+  }
+  .grid-bg {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 64px 64px;
+    -webkit-mask-image: radial-gradient(circle at 70% 40%, black, transparent 75%);
+    mask-image: radial-gradient(circle at 70% 40%, black, transparent 75%);
+    opacity: .5;
+    z-index: 1;
+  }
+  .hero .wrap { z-index: 2; }
+  .hero-tag {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--accent);
+    border: 1px solid var(--accent-deep);
+    padding: 6px 14px;
+    border-radius: 100px;
+    display: inline-block;
+    margin-bottom: 28px;
+  }
+  h1 {
+    font-size: clamp(40px, 6.6vw, 80px);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -2.5px;
+    max-width: 16ch;
+  }
+  p {
+    margin-top: 26px;
+    font-size: clamp(16px, 2vw, 20px);
+    color: var(--ink-dim);
+    max-width: 54ch;
+  }
+  .actions {
+    margin-top: 40px;
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+</style>

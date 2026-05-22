@@ -1,0 +1,100 @@
+---
+// src/components/Footer.astro
+import { t, type Lang } from '../i18n/t';
+import { links } from '../config/links';
+
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+
+const contactRows = [
+  { label: 'Telegram', value: '@AllAllAis', url: links.telegram },
+  { label: lang === 'ru' ? 'Сайт с кейсами' : 'Portfolio site', value: 'n8nmind.site', url: links.website },
+  { label: 'GitHub', value: 'github.com/q6066697', url: links.github },
+  { label: 'LinkedIn', value: 'al-kana', url: links.linkedin },
+  { label: 'Kwork', value: 'alex_k06', url: links.kwork },
+  { label: 'FL.ru', value: lang === 'ru' ? 'Портфолио' : 'Portfolio', url: links.fl },
+];
+const year = new Date().getFullYear();
+---
+<footer id="contact">
+  <div class="wrap">
+    <div class="grid">
+      <div class="reveal">
+        <div class="kicker">{t('footer.contactTitle', lang)}</div>
+        <h2>{t('footer.contactTitle', lang)}</h2>
+        <p class="lead">{t('footer.contactText', lang)}</p>
+        <a href={links.telegram} class="btn-primary" target="_blank" rel="noopener">
+          {t('ctaSection.button', lang)}
+        </a>
+      </div>
+      <div class="links reveal">
+        {contactRows.map((row) => (
+          <a href={row.url} class="row" target="_blank" rel="noopener">
+            <span class="lbl">{row.label}</span>
+            <span class="val">{row.value}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+    <div class="bottom">
+      <span>© {year} Alex K. — {t('footer.tagline', lang)}</span>
+      <span>built with vibe-coding</span>
+    </div>
+  </div>
+</footer>
+
+<style>
+  footer {
+    background: var(--bg);
+    border-top: 1px solid var(--line);
+    padding: 80px 0 50px;
+    position: relative;
+    z-index: 2;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 56px;
+  }
+  h2 {
+    font-size: 34px;
+    font-weight: 700;
+    letter-spacing: -1px;
+    margin-bottom: 14px;
+  }
+  .lead {
+    color: var(--ink-dim);
+    max-width: 40ch;
+    margin-bottom: 26px;
+  }
+  .links { display: flex; flex-direction: column; }
+  .row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 4px;
+    border-bottom: 1px solid var(--line);
+    text-decoration: none;
+    color: var(--ink);
+    transition: padding-left .2s, color .2s;
+  }
+  .row:hover { padding-left: 14px; color: var(--accent); }
+  .lbl { font-family: var(--mono); font-size: 14px; }
+  .val { font-size: 14px; color: var(--ink-dim); }
+  .bottom {
+    margin-top: 56px;
+    padding-top: 26px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--ink-dim);
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  @media (max-width: 820px) {
+    .grid { grid-template-columns: 1fr; gap: 40px; }
+  }
+</style>

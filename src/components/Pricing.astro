@@ -1,0 +1,106 @@
+---
+// src/components/Pricing.astro
+import { t, section, type Lang } from '../i18n/t';
+
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+
+interface Plan {
+  name: string;
+  price: string;
+  desc: string;
+  features: string[];
+  featured?: boolean;
+}
+const plans = section('pricing.plans', lang) as Plan[];
+---
+<section class="pricing" id="pricing">
+  <div class="wrap">
+    <div class="kicker reveal">{t('pricing.kicker', lang)}</div>
+    <h2 class="sec-title reveal">{t('pricing.title', lang)}</h2>
+    <div class="plans">
+      {plans.map((plan) => (
+        <article class:list={['plan', 'reveal', { featured: plan.featured }]}>
+          <div class="plan-name">{plan.name}</div>
+          <div class="plan-price">{plan.price}</div>
+          <p class="plan-desc">{plan.desc}</p>
+          <ul>
+            {plan.features.map((f) => <li>{f}</li>)}
+          </ul>
+          <a href="#contact" class:list={[plan.featured ? 'btn-primary' : 'btn-ghost', 'plan-cta']}>
+            {t('nav.cta', lang)}
+          </a>
+        </article>
+      ))}
+    </div>
+    <p class="note reveal">{t('pricing.note', lang)}</p>
+  </div>
+</section>
+
+<style>
+  .plans {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 52px;
+  }
+  .plan {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 34px 28px;
+    display: flex;
+    flex-direction: column;
+  }
+  .plan.featured {
+    border-color: var(--accent-deep);
+    background: var(--panel-hi);
+    box-shadow: 0 0 0 1px var(--accent-deep), 0 20px 50px rgba(0, 0, 0, 0.4);
+  }
+  .plan-name {
+    font-family: var(--mono);
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--accent);
+  }
+  .plan-price {
+    font-size: 34px;
+    font-weight: 700;
+    letter-spacing: -1px;
+    margin: 14px 0 6px;
+  }
+  .plan-desc { font-size: 14.5px; color: var(--ink-dim); }
+  ul {
+    list-style: none;
+    margin: 22px 0;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  li {
+    font-size: 14.5px;
+    color: var(--ink);
+    padding-left: 22px;
+    position: relative;
+  }
+  li::before {
+    content: "→";
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-family: var(--mono);
+  }
+  .plan-cta { text-align: center; }
+  .note {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--ink-dim);
+    margin-top: 26px;
+  }
+
+  @media (max-width: 920px) {
+    .plans { grid-template-columns: 1fr; }
+  }
+</style>

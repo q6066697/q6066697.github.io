@@ -1,0 +1,82 @@
+---
+// src/components/About.astro
+import { t, type Lang } from '../i18n/t';
+
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+---
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="kicker reveal">{t('about.kicker', lang)}</div>
+    <div class="grid">
+      <div class="left reveal">
+        <div class="avatar" aria-hidden="true">AK</div>
+        <h2>{t('about.title', lang)}</h2>
+        <div class="role">{t('about.role', lang)}</div>
+      </div>
+      <div class="right reveal">
+        <p class="bio">{t('about.bio', lang)}</p>
+        <blockquote>{t('about.quote', lang)}</blockquote>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about {
+    background: var(--bg-soft);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 56px;
+    margin-top: 30px;
+    align-items: center;
+  }
+  .avatar {
+    width: 96px;
+    height: 96px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, var(--accent-deep), var(--panel));
+    border: 1px solid var(--accent-deep);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--mono);
+    font-weight: 700;
+    font-size: 30px;
+    color: var(--accent);
+    margin-bottom: 22px;
+  }
+  h2 {
+    font-size: 34px;
+    font-weight: 700;
+    letter-spacing: -1px;
+  }
+  .role {
+    font-family: var(--mono);
+    font-size: 14px;
+    color: var(--ink-dim);
+    margin-top: 6px;
+  }
+  .bio {
+    font-size: 18px;
+    color: var(--ink-dim);
+    line-height: 1.7;
+  }
+  blockquote {
+    margin-top: 26px;
+    border-left: 2px solid var(--accent);
+    padding-left: 24px;
+    font-size: 21px;
+    font-weight: 300;
+    line-height: 1.5;
+    color: var(--ink);
+  }
+
+  @media (max-width: 820px) {
+    .grid { grid-template-columns: 1fr; gap: 32px; }
+  }
+</style>

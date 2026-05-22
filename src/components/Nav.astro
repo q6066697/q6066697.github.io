@@ -1,0 +1,84 @@
+---
+// src/components/Nav.astro
+import { t, type Lang } from '../i18n/t';
+import LangSwitch from './LangSwitch.astro';
+
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+---
+<nav>
+  <div class="wrap inner">
+    <a class="logo" href={lang === 'ru' ? '/' : '/en/'}>
+      alex<span>_k</span> // prompt.engineer
+    </a>
+    <div class="links">
+      <a href="#services">{t('nav.services', lang)}</a>
+      <a href="#cases">{t('nav.cases', lang)}</a>
+      <a href="#pricing">{t('nav.pricing', lang)}</a>
+      <a href="#about">{t('nav.about', lang)}</a>
+      <a href="#faq">{t('nav.faq', lang)}</a>
+    </div>
+    <div class="right">
+      <LangSwitch lang={lang} />
+      <a href="#contact" class="nav-cta">{t('nav.cta', lang)}</a>
+    </div>
+  </div>
+</nav>
+
+<style>
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    backdrop-filter: blur(14px);
+    background: rgba(10, 14, 13, 0.72);
+    border-bottom: 1px solid var(--line);
+  }
+  .inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 68px;
+    gap: 20px;
+  }
+  .logo {
+    font-family: var(--mono);
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: -0.5px;
+    text-decoration: none;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+  .logo span { color: var(--accent); }
+  .links { display: flex; gap: 26px; }
+  .links a {
+    color: var(--ink-dim);
+    text-decoration: none;
+    font-size: 14px;
+    font-family: var(--mono);
+    transition: color .2s;
+  }
+  .links a:hover { color: var(--accent); }
+  .right { display: flex; align-items: center; gap: 14px; }
+  .nav-cta {
+    font-family: var(--mono);
+    font-size: 13px;
+    text-decoration: none;
+    color: var(--bg);
+    background: var(--accent);
+    padding: 9px 16px;
+    border-radius: 2px;
+    font-weight: 700;
+    transition: transform .15s;
+    white-space: nowrap;
+  }
+  .nav-cta:hover { transform: translateY(-2px); }
+
+  @media (max-width: 920px) {
+    .links { display: none; }
+  }
+  @media (max-width: 560px) {
+    .logo { font-size: 13px; }
+  }
+</style>

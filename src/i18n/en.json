@@ -1,0 +1,126 @@
+{
+  "meta": {
+    "title": "Alex K. — Prompt Engineer & AI Developer",
+    "description": "Prompt engineering, AI-powered Telegram bots, assistants with memory and RAG. Turning business tasks into working AI systems.",
+    "ogAlt": "Landing page of prompt engineer Alex K."
+  },
+  "nav": {
+    "services": "Services",
+    "cases": "Cases",
+    "stack": "Stack",
+    "pricing": "Pricing",
+    "about": "About",
+    "faq": "FAQ",
+    "cta": "Start a project"
+  },
+  "hero": {
+    "tag": "End-to-end AI solutions",
+    "title": "Turning tasks into working AI systems",
+    "subtitle": "Prompt engineer and AI developer. I design assistants, Telegram bots and automations powered by large language models — from idea to launch.",
+    "ctaPrimary": "Start a project",
+    "ctaSecondary": "View cases"
+  },
+  "services": {
+    "kicker": "Services",
+    "title": "Concrete solutions, not abstract experiments",
+    "items": [
+      {
+        "title": "Prompt engineering",
+        "text": "Precise prompts for text, analytics, code and ideas. Zero-shot, few-shot, chain-of-thought — strategy tuned to the goal and output format."
+      },
+      {
+        "title": "AI-powered Telegram bots",
+        "text": "Assistant bots with memory and context. LLM API integration, dialogue scenarios and automation of routine processes."
+      },
+      {
+        "title": "RAG & knowledge bases",
+        "text": "Assistants that answer accurately and to the point. External data integration via Retrieval-Augmented Generation."
+      },
+      {
+        "title": "No-code prototypes",
+        "text": "Fast AI assistant prototypes on no-code platforms — validate the idea before full development."
+      }
+    ]
+  },
+  "cases": {
+    "kicker": "Cases",
+    "title": "What's already done",
+    "subtitle": "Anonymized cases from practice — task, solution, result.",
+    "result": "Result"
+  },
+  "stack": {
+    "kicker": "Stack",
+    "title": "Tools & technologies",
+    "items": ["Python", "C#", "LLM API", "RAG", "Prompt Design", "No-code", "Telegram Bots", "Vibe-coding", "Git / GitHub"]
+  },
+  "pricing": {
+    "kicker": "Pricing",
+    "title": "Ways to work together",
+    "note": "Final cost depends on the task. The first consultation is free.",
+    "plans": [
+      {
+        "name": "Consultation",
+        "price": "Free",
+        "desc": "Task review, feasibility and timeline estimate.",
+        "features": ["Task analysis", "Approach recommendations", "Timeline estimate"]
+      },
+      {
+        "name": "Prototype",
+        "price": "from $70",
+        "desc": "A working assistant or bot prototype to validate the idea.",
+        "features": ["MVP in a few days", "Core dialogue logic", "Demo for testing"],
+        "featured": true
+      },
+      {
+        "name": "Full project",
+        "price": "Custom",
+        "desc": "Complete AI solution development from spec to launch.",
+        "features": ["Design and development", "API & data integration", "Post-launch support"]
+      }
+    ]
+  },
+  "about": {
+    "kicker": "About",
+    "title": "Alex K.",
+    "role": "Prompt Engineer & AI Developer",
+    "bio": "I understand how large language models work — their strengths and limitations. I design prompts for real business tasks, build assistants with memory and context, and use RAG for accurate answers. I create Telegram bots and automations through vibe-coding in Python.",
+    "quote": "A good AI product starts not with the model, but with a precisely defined task."
+  },
+  "faq": {
+    "kicker": "FAQ",
+    "title": "Frequently asked questions",
+    "items": [
+      {
+        "q": "Which language models do you work with?",
+        "a": "Major LLMs via API. I pick the model and prompting strategy per task, based on accuracy, format and budget requirements."
+      },
+      {
+        "q": "How long does bot development take?",
+        "a": "A simple prototype takes a few days. A full assistant with memory, RAG and integrations depends on scope and is discussed during the consultation."
+      },
+      {
+        "q": "Can I validate the idea first?",
+        "a": "Yes. The Prototype format is built for that: you get a working MVP, test it on real tasks, and only then decide whether to scale."
+      },
+      {
+        "q": "How do we get started?",
+        "a": "Message me on Telegram and describe the task. We'll have a free consultation and I'll estimate feasibility and timeline."
+      }
+    ]
+  },
+  "ctaSection": {
+    "title": "Got a task for AI? Let's talk.",
+    "subtitle": "Tell me about the project — I'll propose a solution and estimate the timeline. The first consultation is free.",
+    "button": "Get in touch"
+  },
+  "footer": {
+    "tagline": "Prompt Engineer & AI Developer",
+    "contactTitle": "Get in touch",
+    "contactText": "Open to projects and collaboration. I reply fast — message me on Telegram or via freelance platforms.",
+    "rights": "All rights reserved."
+  },
+  "lang": {
+    "switchTo": "RU",
+    "current": "EN"
+  }
+}

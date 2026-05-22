@@ -1,0 +1,63 @@
+---
+// src/components/FAQ.astro
+import { t, section, type Lang } from '../i18n/t';
+
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const items = section('faq.items', lang) as { q: string; a: string }[];
+---
+<section class="faq" id="faq">
+  <div class="wrap">
+    <div class="kicker reveal">{t('faq.kicker', lang)}</div>
+    <h2 class="sec-title reveal">{t('faq.title', lang)}</h2>
+    <div class="list">
+      {items.map((item) => (
+        <details class="item reveal">
+          <summary>
+            <span>{item.q}</span>
+            <span class="mark" aria-hidden="true">+</span>
+          </summary>
+          <p>{item.a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .list {
+    margin-top: 48px;
+    max-width: 760px;
+  }
+  .item {
+    border-bottom: 1px solid var(--line);
+  }
+  summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 22px 4px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    font-size: 17px;
+    font-weight: 400;
+    transition: color .2s;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary:hover { color: var(--accent); }
+  .mark {
+    font-family: var(--mono);
+    color: var(--accent);
+    font-size: 20px;
+    transition: transform .2s;
+    flex-shrink: 0;
+  }
+  .item[open] .mark { transform: rotate(45deg); }
+  .item p {
+    padding: 0 4px 24px;
+    color: var(--ink-dim);
+    font-size: 15.5px;
+    max-width: 64ch;
+  }
+</style>

@@ -1,0 +1,42 @@
+---
+// src/components/Stack.astro
+import { t, section, type Lang } from '../i18n/t';
+
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const items = section('stack.items', lang) as string[];
+---
+<section class="stack" id="stack">
+  <div class="wrap">
+    <div class="kicker reveal">{t('stack.kicker', lang)}</div>
+    <h2 class="sec-title reveal">{t('stack.title', lang)}</h2>
+    <div class="chips reveal">
+      {items.map((item) => <span class="chip">{item}</span>)}
+    </div>
+  </div>
+</section>
+
+<style>
+  .stack {
+    background: var(--bg-soft);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 44px;
+  }
+  .chip {
+    font-family: var(--mono);
+    font-size: 14px;
+    color: var(--ink);
+    background: var(--panel);
+    border: 1px solid var(--line);
+    padding: 11px 18px;
+    border-radius: 100px;
+    transition: border-color .2s, color .2s;
+  }
+  .chip:hover { border-color: var(--accent); color: var(--accent); }
+</style>

@@ -1,0 +1,98 @@
+---
+// src/components/Cases.astro
+import { getCollection } from 'astro:content';
+import { t, type Lang } from '../i18n/t';
+
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+
+const all = await getCollection('cases');
+const cases = all
+  .filter((c) => c.data.lang === lang)
+  .sort((a, b) => a.data.order - b.data.order);
+---
+<section class="cases" id="cases">
+  <div class="wrap">
+    <div class="kicker reveal">{t('cases.kicker', lang)}</div>
+    <h2 class="sec-title reveal">{t('cases.title', lang)}</h2>
+    <p class="sec-sub reveal">{t('cases.subtitle', lang)}</p>
+    <div class="grid">
+      {cases.map((c) => (
+        <article class="case reveal">
+          <h3>{c.data.title}</h3>
+          <p class="summary">{c.data.summary}</p>
+          <div class="result">
+            <span class="result-label">{t('cases.result', lang)}</span>
+            <span class="result-text">{c.data.result}</span>
+          </div>
+          <div class="tags">
+            {c.data.tags.map((tag) => <span class="tag">{tag}</span>)}
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 52px;
+  }
+  .case {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 30px 26px;
+    display: flex;
+    flex-direction: column;
+    transition: transform .2s, border-color .2s;
+  }
+  .case:hover { transform: translateY(-6px); border-color: var(--accent-deep); }
+  h3 {
+    font-size: 19px;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+    margin-bottom: 12px;
+  }
+  .summary {
+    font-size: 14.5px;
+    color: var(--ink-dim);
+    flex-grow: 1;
+  }
+  .result {
+    margin-top: 20px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+  }
+  .result-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--accent);
+    display: block;
+    margin-bottom: 6px;
+  }
+  .result-text { font-size: 14.5px; color: var(--ink); }
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 18px;
+  }
+  .tag {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--ink-dim);
+    border: 1px solid var(--line);
+    padding: 4px 10px;
+    border-radius: 100px;
+  }
+
+  @media (max-width: 920px) {
+    .grid { grid-template-columns: 1fr; }
+  }
+</style>

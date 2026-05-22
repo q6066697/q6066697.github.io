@@ -1,0 +1,33 @@
+---
+// src/components/LangSwitch.astro
+import { t, altPath, type Lang } from '../i18n/t';
+
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const target = altPath(lang);
+const label = t('lang.switchTo', lang);
+---
+<a class="lang-switch" href={target} aria-label="Switch language">
+  <span class="cur">{t('lang.current', lang)}</span>
+  <span class="sep">/</span>
+  <span class="alt">{label}</span>
+</a>
+
+<style>
+  .lang-switch {
+    font-family: var(--mono);
+    font-size: 13px;
+    text-decoration: none;
+    border: 1px solid var(--line);
+    border-radius: 100px;
+    padding: 6px 12px;
+    display: inline-flex;
+    gap: 5px;
+    align-items: center;
+    transition: border-color .2s;
+  }
+  .lang-switch:hover { border-color: var(--accent); }
+  .cur { color: var(--accent); font-weight: 700; }
+  .sep { color: var(--ink-dim); }
+  .alt { color: var(--ink-dim); }
+</style>

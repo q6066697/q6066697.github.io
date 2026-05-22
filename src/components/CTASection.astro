@@ -1,0 +1,41 @@
+---
+// src/components/CTASection.astro
+import { t, type Lang } from '../i18n/t';
+import { links } from '../config/links';
+
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+---
+<section class="cta-section">
+  <div class="wrap">
+    <h2 class="reveal">{t('ctaSection.title', lang)}</h2>
+    <p class="reveal">{t('ctaSection.subtitle', lang)}</p>
+    <a href={links.telegram} class="btn-primary reveal" target="_blank" rel="noopener">
+      {t('ctaSection.button', lang)}
+    </a>
+  </div>
+</section>
+
+<style>
+  .cta-section {
+    text-align: center;
+    background:
+      radial-gradient(circle at 50% 0%, rgba(62, 230, 138, 0.12), transparent 60%),
+      var(--bg-soft);
+    border-top: 1px solid var(--line);
+  }
+  h2 {
+    font-size: clamp(30px, 5vw, 56px);
+    font-weight: 800;
+    letter-spacing: -2px;
+    line-height: 1.1;
+    max-width: 18ch;
+    margin: 0 auto;
+  }
+  p {
+    color: var(--ink-dim);
+    margin: 22px auto 38px;
+    max-width: 48ch;
+    font-size: 18px;
+  }
+</style>
